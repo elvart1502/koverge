@@ -1,5 +1,9 @@
 # Koverge
 
+**[Live demo](https://claude.ai/artifact/XvCgr6kpocSgHNXygZkUYY)** | Concept prototype
+
+> Koverge is a design concept, not a real company or financial product. All stats, testimonials, license details and pricing are sample data.
+
 Car repair coverage and financing for every driver. This repo holds the Koverge website prototype.
 
 ## What it does
