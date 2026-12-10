@@ -6,6 +6,14 @@
 
 Koverge is a concept for a car repair coverage and financing company aimed at drivers who get hit with a surprise repair bill they can't absorb.
 
+## Why I built this
+
+I saw how hard surprise car repairs hit the people around me. In Texas, your car is basically your legs. It's how you get to work, drop kids at school and buy groceries. When it breaks, life stops.
+
+A lot of people live paycheck to paycheck, so a surprise repair bill isn't an inconvenience. It can mean missing work, falling behind on rent, or picking which bill to skip. Most of them can't afford the repair when it happens, and the options on offer don't fit their situation.
+
+That's where Koverge comes in. I wanted to design the product I wished those drivers had: one that is honest about what it covers, explains itself in plain language, and doesn't make a bad week worse.
+
 ## The problem
 
 A major repair, such as a transmission or an AC compressor, can cost $1,000 or more. Many drivers have no cushion for that. Extended warranties are often confusing and full of exclusions. Repair loans usually depend on a credit check, which shuts out the people who need help most.
