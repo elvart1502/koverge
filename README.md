@@ -12,6 +12,8 @@ I saw how hard surprise car repairs hit the people around me. In Texas, your car
 
 A lot of people live paycheck to paycheck, so a surprise repair bill isn't an inconvenience. It can mean missing work, falling behind on rent, or picking which bill to skip. Most of them can't afford the repair when it happens, and the options on offer don't fit their situation.
 
+I watched it happen to a friend of mine. She was a college student paying her own tuition, working a full-time job and going to school full time. When her car started having problems, she couldn't afford to fix it. She went weeks without a car, and it hurt both her classes and her job. Nothing in her life was careless or unplanned. One repair bill she couldn't cover knocked over everything else she was holding up.
+
 That's where Koverge comes in. I wanted to design the product I wished those drivers had: one that is honest about what it covers, explains itself in plain language, and doesn't make a bad week worse.
 
 ## The problem
