@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koverge — Car Repair Coverage & Financing for Every Driver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g900:#163828;
+  --g800:#1B4332;
+  --g700:#2D6A4F;
+  --g600:#40916C;
+  --g100:#F0F7F3;
+  --g50:#F8FCF9;
+  --amber:#D4A017;
+  --amber-dark:#A67C10;
+  --amber-light:#FFF8E7;
+  --white:#fff;
+  --ink:#111714;
+  --ink2:#374840;
+  --ink3:#6B7F76;
+  --border:#D5E8DC;
+  --r:12px;
+  --r-lg:20px;
+  --r-pill:100px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(22,56,40,0.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.nav-logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:-0.03em}
+.nav-logo span{color:var(--amber)}
+.nav-links{display:flex;gap:1.75rem;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.875rem;font-weight:500;transition:color .15s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--amber)!important;color:var(--g900)!important;padding:.45rem 1.1rem!important;border-radius:var(--r-pill)!important;font-weight:700!important;font-size:0.85rem!important;transition:background .15s,transform .1s!important}
+.nav-cta:hover{background:var(--amber-dark)!important;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:linear-gradient(155deg,#122e20 0%,#1e4d35 45%,#2a6647 100%);padding:80px 2rem 60px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 85% 40%,rgba(212,160,23,.1) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:1120px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:5rem;align-items:center}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;background:rgba(212,160,23,.14);border:1px solid rgba(212,160,23,.3);color:var(--amber);padding:.35rem .9rem;border-radius:var(--r-pill);font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1.5rem}
+.eyebrow-dot{width:6px;height:6px;background:var(--amber);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.65)}}
+
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5.5vw,4rem);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.25rem}
+.hero h1 em{font-style:italic;font-weight:300;color:rgba(255,255,255,.65)}
+.hero-sub{color:rgba(255,255,255,.6);font-size:1.05rem;line-height:1.7;max-width:460px;margin-bottom:2.5rem}
+
+/* stat row */
+.hero-stats{display:flex;gap:2rem;margin-bottom:0}
+.stat-item{}
+.stat-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--amber);letter-spacing:-.03em;line-height:1}
+.stat-label{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:.2rem;line-height:1.3}
+
+/* car illustration */
+.hero-car{margin-top:2.5rem}
+.hero-car svg{width:100%;max-width:500px;height:auto;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35))}
+
+/* ── INTAKE CARD ── */
+.intake-card{background:var(--white);border-radius:24px;padding:2.25rem;box-shadow:0 32px 80px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08)}
+.intake-top{margin-bottom:1.5rem}
+.intake-top h3{font-size:1.05rem;font-weight:700;color:var(--g800);margin-bottom:.25rem}
+.intake-top p{font-size:.82rem;color:var(--ink3)}
+
+.intake-progress{display:flex;gap:.35rem;margin-bottom:1.5rem}
+.pdot{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .3s}
+.pdot.done{background:var(--g700)}
+.pdot.active{background:var(--amber)}
+
+.step{display:none}.step.active{display:block}
+.ilabel{font-size:.75rem;font-weight:700;color:var(--ink3);display:block;margin-bottom:.45rem;letter-spacing:.01em}
+.iinput{width:100%;border:2px solid var(--border);border-radius:var(--r);padding:.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--ink);outline:none;transition:border-color .2s;background:var(--g50);margin-bottom:.9rem}
+.iinput:focus{border-color:var(--g700);background:var(--white)}
+
+.smart-msg{background:var(--g100);border:1px solid var(--border);border-left:3px solid var(--g700);border-radius:var(--r);padding:.8rem 1rem;font-size:.82rem;color:var(--g800);margin-bottom:1rem;line-height:1.55;display:none}
+.smart-msg.show{display:block}
+
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.9rem}
+.choice-btn{border:2px solid var(--border);border-radius:var(--r);padding:.7rem .6rem;cursor:pointer;text-align:center;font-size:.82rem;font-weight:600;color:var(--ink2);transition:all .2s;background:var(--white);line-height:1.3}
+.choice-btn:hover,.choice-btn.sel{border-color:var(--g700);background:var(--g100);color:var(--g800)}
+.choice-btn .cico{font-size:1.3rem;display:block;margin-bottom:.2rem}
+.choice-btn.full{grid-column:1/-1;text-align:left;padding:.75rem 1rem}
+
+.ibtn{width:100%;background:var(--g800);color:var(--white);border:none;border-radius:var(--r);padding:.9rem 1.25rem;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .2s,transform .1s;position:relative;overflow:hidden}
+.ibtn:hover{background:var(--g700)}
+.ibtn:active{transform:scale(.99)}
+.ibtn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.08);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ibtn:hover::after{transform:scaleX(1)}
+
+/* ── SOCIAL PROOF BAR ── */
+.press-bar{background:var(--g900);padding:1rem 2rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.press-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:3rem;flex-wrap:wrap;justify-content:center}
+.proof-stat{display:flex;align-items:center;gap:.7rem}
+.proof-num{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700;color:var(--amber);letter-spacing:-.03em;line-height:1}
+.proof-label{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.35}
+.proof-label strong{display:block;color:rgba(255,255,255,.65);font-weight:600}
+.proof-divider{width:1px;height:28px;background:rgba(255,255,255,.1)}
+.live-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block;margin-right:.35rem;animation:pulse-green 2s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse-green{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(74,222,128,.4)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(74,222,128,0)}}
+
+/* ── TRUST BAR ── */
+.trust-bar{background:var(--g100);border-bottom:1px solid var(--border);padding:1rem 2rem}
+.trust-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--ink3);font-weight:500}
+.trust-item strong{color:var(--g800)}
+.trust-icon{width:20px;height:20px;background:var(--g800);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.6rem;flex-shrink:0}
+
+/* ── SECTIONS ── */
+section{padding:90px 2rem}
+.si{max-width:1120px;margin:0 auto}
+.slabel{font-size:.72rem;font-weight:700;color:var(--amber-dark);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem}
+.stitle{font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:700;color:var(--g800);line-height:1.15;letter-spacing:-.03em;margin-bottom:.9rem;max-width:580px}
+.ssub{color:var(--ink3);font-size:1rem;line-height:1.7;max-width:520px;margin-bottom:3rem}
+
+/* ── PATHS ── */
+.paths-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.pcard{border-radius:var(--r-lg);padding:2.25rem;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-5px)}
+.pcard.cov{background:var(--g800);color:var(--white)}
+.pcard.cov:hover{box-shadow:0 24px 60px rgba(27,67,50,.35)}
+.pcard.fin{background:var(--white);border:2px solid var(--border)}
+.pcard.fin:hover{box-shadow:0 24px 60px rgba(0,0,0,.09)}
+
+/* decorative bg circle */
+.pcard::before{content:'';position:absolute;width:220px;height:220px;border-radius:50%;opacity:.08;top:-60px;right:-60px}
+.pcard.cov::before{background:var(--amber)}
+.pcard.fin::before{background:var(--g600)}
+
+.pbadge{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;padding:.3rem .75rem;border-radius:var(--r-pill);margin-bottom:1.25rem;letter-spacing:.02em;text-transform:uppercase}
+.cov .pbadge{background:rgba(212,160,23,.18);color:var(--amber)}
+.fin .pbadge{background:var(--g100);color:var(--g700)}
+.pcard h3{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;line-height:1.15;letter-spacing:-.03em;margin-bottom:.6rem}
+.cov h3{color:var(--white)}
+.fin h3{color:var(--g800)}
+.pcard .ptag{font-size:.92rem;line-height:1.65;margin-bottom:1.75rem;opacity:.75}
+.pfeats{list-style:none;margin-bottom:1.75rem}
+.pfeats li{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;margin-bottom:.55rem;line-height:1.45}
+.cov .pfeats li{color:rgba(255,255,255,.8)}
+.fin .pfeats li{color:var(--ink3)}
+.ck{width:17px;height:17px;min-width:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;margin-top:2px;flex-shrink:0}
+.cov .ck{background:rgba(212,160,23,.22);color:var(--amber)}
+.fin .ck{background:var(--g100);color:var(--g700)}
+.pprice{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:700;letter-spacing:-.04em;line-height:1}
+.cov .pprice{color:var(--amber)}
+.fin .pprice{color:var(--g800)}
+.pprice sub{font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:400;bottom:0;letter-spacing:0}
+.pprice-note{font-size:.78rem;opacity:.5;margin:.3rem 0 1.25rem}
+.pbtn{display:block;width:100%;text-align:center;padding:.85rem;border-radius:var(--r);font-weight:700;font-size:.92rem;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;position:relative;overflow:hidden;transition:background .2s,transform .1s;letter-spacing:.01em}
+.pbtn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);transform:translateX(-100%);transition:transform .3s}
+.pbtn:hover::after{transform:translateX(0)}
+.pbtn:active{transform:scale(.99)}
+.cov .pbtn{background:var(--amber);color:var(--g900)}
+.cov .pbtn:hover{background:var(--amber-dark)}
+.fin .pbtn{background:var(--g800);color:var(--white)}
+.fin .pbtn:hover{background:var(--g700)}
+
+/* ── HOW IT WORKS ── */
+.how-bg{background:var(--g800)}
+.how-bg .stitle,.how-bg .slabel+.stitle{color:var(--white)}
+.how-bg .ssub{color:rgba(255,255,255,.55)}
+.how-bg .slabel{color:var(--amber)}
+.htabs{display:flex;gap:.4rem;margin-bottom:2.75rem}
+.htab{padding:.55rem 1.4rem;border-radius:var(--r-pill);font-size:.88rem;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,.18);color:rgba(255,255,255,.5);background:transparent;font-family:'DM Sans',sans-serif;transition:all .2s;letter-spacing:.01em}
+.htab.active{background:var(--amber);border-color:var(--amber);color:var(--g900)}
+.hsteps{display:none}.hsteps.active{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.hstep{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-lg);padding:1.75rem;position:relative}
+.hstep-num{font-family:'Fraunces',serif;font-size:3rem;font-weight:300;color:var(--amber);line-height:1;margin-bottom:1rem;font-style:italic;opacity:.7}
+.hstep h4{font-size:.95rem;font-weight:700;color:var(--white);margin-bottom:.45rem}
+.hstep p{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.65}
+
+/* ── SMART FEATURES ── */
+.smart-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:3rem;align-items:center}
+.feat-list{list-style:none}
+.feat-item{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 0;border-bottom:1px solid var(--border)}
+.feat-item:last-child{border-bottom:none}
+.feat-ico{width:42px;height:42px;min-width:42px;background:var(--g100);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:1px solid var(--border)}
+.feat-item h4{font-size:.92rem;font-weight:700;color:var(--g800);margin-bottom:.2rem}
+.feat-item p{font-size:.82rem;color:var(--ink3);line-height:1.55}
+
+.chat-demo{background:var(--g100);border-radius:var(--r-lg);padding:1.75rem;border:1px solid var(--border)}
+.chat-label{font-size:.72rem;font-weight:700;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem}
+.bubble{padding:.8rem 1rem;border-radius:14px 14px 14px 4px;font-size:.85rem;line-height:1.55;margin-bottom:.65rem;max-width:88%}
+.bubble.user{background:var(--white);border:1px solid var(--border);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.bubble.ai{background:var(--g800);color:var(--white);border-radius:14px 14px 4px 14px;margin-left:auto;border:none}
+.bubble.warn{background:rgba(212,160,23,.12);border:1px solid rgba(212,160,23,.3);color:var(--g800);font-weight:600}
+
+/* ── TESTIMONIALS ── */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.tcard{background:var(--white);border-radius:var(--r-lg);padding:1.75rem;border:1px solid var(--border);transition:box-shadow .2s}
+.tcard:hover{box-shadow:0 8px 30px rgba(0,0,0,.07)}
+.stars{color:var(--amber);font-size:.85rem;margin-bottom:.85rem;letter-spacing:.05em}
+.ttext{font-size:.88rem;color:var(--ink);line-height:1.7;margin-bottom:1.1rem;font-style:italic}
+.tauthor{display:flex;align-items:center;gap:.7rem}
+.tavatar{width:38px;height:38px;border-radius:50%;background:var(--g800);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.78rem;font-weight:700}
+.tname{font-size:.85rem;font-weight:700;color:var(--ink)}
+.tdetail{font-size:.75rem;color:var(--ink3)}
+.testimonials-bg{background:var(--g50)}
+
+/* ── TRUST SIGNALS ── */
+.trust-signals{background:var(--g900);padding:60px 2rem}
+.ts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:1120px;margin:0 auto}
+.ts-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-lg);padding:1.5rem;text-align:center}
+.ts-icon{font-size:1.75rem;margin-bottom:.75rem;display:block}
+.ts-card h4{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:.35rem}
+.ts-card p{font-size:.78rem;color:rgba(255,255,255,.4);line-height:1.55}
+/* CAR DIAGRAM */
+.car-section{background:var(--g50);padding:90px 2rem}
+.car-wrap{max-width:1120px;margin:0 auto}
+.car-diagram-area{position:relative;margin:3rem 0 2rem}
+.car-svg-wrap{position:relative;max-width:720px;margin:0 auto}
+.car-svg-wrap svg{width:100%;height:auto;display:block}
+.hotspot{position:absolute;cursor:pointer;z-index:10}
+.hotspot-dot{width:28px;height:28px;border-radius:50%;background:var(--amber);border:3px solid var(--white);box-shadow:0 2px 12px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;animation:pulse-amber 2.5s ease-in-out infinite}
+.hotspot:hover .hotspot-dot{transform:scale(1.25);box-shadow:0 4px 20px rgba(212,160,23,.5);animation:none}
+.hotspot.active .hotspot-dot{background:var(--g700);border-color:var(--white);animation:none}
+@keyframes pulse-amber{0%,100%{box-shadow:0 0 0 0 rgba(212,160,23,.5),0 2px 12px rgba(0,0,0,.22)}60%{box-shadow:0 0 0 7px rgba(212,160,23,0),0 2px 12px rgba(0,0,0,.22)}}
+.hotspot-dot svg{width:12px;height:12px;stroke:var(--g900);stroke-width:2.5;fill:none}
+.hotspot-label{position:absolute;white-space:nowrap;font-size:.72rem;font-weight:700;color:var(--g800);background:var(--white);border:1px solid var(--border);border-radius:var(--r-pill);padding:.2rem .6rem;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.part-panel{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);padding:1.5rem 1.75rem;min-height:120px;transition:all .25s;border-left:4px solid var(--g700)}
+.part-panel h4{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--g800);margin-bottom:.35rem;letter-spacing:-.02em}
+.part-panel .part-avg{font-size:.8rem;color:var(--ink3);margin-bottom:.75rem}
+.part-avg strong{color:var(--amber-dark)}
+.part-panel p{font-size:.88rem;color:var(--ink3);line-height:1.65}
+.part-chips{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.85rem}
+.part-chip{font-size:.72rem;font-weight:600;padding:.25rem .6rem;border-radius:var(--r-pill);background:var(--g100);color:var(--g700);border:1px solid var(--border)}
+.part-chip.covered{background:rgba(45,106,79,.1);color:var(--g700);border-color:rgba(45,106,79,.25)}
+.covered-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin-top:2rem}
+.cov-chip{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:.6rem .8rem;font-size:.8rem;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:.45rem;transition:border-color .15s}
+.cov-chip:hover{border-color:var(--g600)}
+.cov-chip .cov-dot{width:8px;height:8px;border-radius:50%;background:var(--g700);flex-shrink:0}
+.not-covered{opacity:.45}
+.not-covered .cov-dot{background:var(--ink3)}
+@media(max-width:768px){.covered-grid{grid-template-columns:repeat(2,1fr)}.hotspot-label{display:none}}
+
+/* ── FAQ ── */
+.faq-list{max-width:680px}
+.faqitem{border-bottom:1px solid var(--border);padding:1.1rem 0}
+.faqq{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:700;font-size:.92rem;color:var(--g800);gap:1rem;line-height:1.4}
+.faqtog{width:26px;height:26px;min-width:26px;border-radius:50%;background:var(--g100);border:1px solid var(--border);color:var(--g800);display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:300;transition:transform .2s,background .2s}
+.faqitem.open .faqtog{transform:rotate(45deg);background:var(--g800);color:var(--white);border-color:var(--g800)}
+.faqa{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .2s;font-size:.88rem;color:var(--ink3);line-height:1.7;padding-top:0}
+.faqitem.open .faqa{max-height:200px;padding-top:.65rem}
+
+/* ── STICKY CTA ── */
+.sticky{position:fixed;bottom:0;left:0;right:0;background:var(--amber);padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;z-index:90;transform:translateY(100%);transition:transform .3s;box-shadow:0 -4px 24px rgba(0,0,0,.18)}
+.sticky.vis{transform:translateY(0)}
+.sticky-txt strong{display:block;font-size:.9rem;font-weight:700;color:var(--g900)}
+.sticky-txt span{font-size:.78rem;color:rgba(13,43,30,.65)}
+.sticky-btn{background:var(--g900);color:var(--white);border:none;padding:.65rem 1.5rem;border-radius:var(--r-pill);font-weight:700;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;transition:background .2s;flex-shrink:0}
+.sticky-btn:hover{background:var(--g800)}
+
+/* ── FOOTER ── */
+footer{background:var(--g900);padding:3rem 2rem 2rem;border-top:1px solid rgba(255,255,255,.06)}
+.foot-inner{max-width:1120px;margin:0 auto}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;gap:2rem;flex-wrap:wrap}
+.foot-brand .foot-logo{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:var(--white);letter-spacing:-.03em}
+.foot-brand .foot-logo span{color:var(--amber)}
+.foot-brand p{font-size:.8rem;color:rgba(255,255,255,.35);margin-top:.4rem;max-width:240px;line-height:1.6}
+.foot-cols{display:flex;gap:3rem}
+.foot-col h5{font-size:.72rem;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem}
+.foot-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;margin-bottom:.4rem;transition:color .15s}
+.foot-col a:hover{color:var(--white)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.foot-bottom p{font-size:.75rem;color:rgba(255,255,255,.25)}
+.foot-license{font-size:.72rem;color:rgba(255,255,255,.2);line-height:1.5;margin-top:.35rem}
+
+/* ── MODALS ── */
+.moverlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s}
+.moverlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--white);border-radius:28px;padding:2.5rem;width:100%;max-width:530px;max-height:92vh;overflow-y:auto;transform:translateY(28px) scale(.96);transition:transform .3s;position:relative}
+.moverlay.open .modal{transform:translateY(0) scale(1)}
+.mclose{position:absolute;top:1.1rem;right:1.1rem;width:34px;height:34px;background:var(--g100);border:1px solid var(--border);border-radius:50%;cursor:pointer;font-size:1rem;color:var(--g800);display:flex;align-items:center;justify-content:center;transition:background .15s;line-height:1}
+.mclose:hover{background:var(--border)}
+.mbadge{display:inline-block;font-size:.7rem;font-weight:700;padding:.3rem .75rem;border-radius:var(--r-pill);margin-bottom:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.mbadge.grn{background:var(--g100);color:var(--g700)}
+.mbadge.amb{background:rgba(212,160,23,.14);color:var(--amber-dark)}
+.modal h2{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:var(--g800);letter-spacing:-.03em;margin-bottom:.45rem;line-height:1.15}
+.modal .msub{font-size:.88rem;color:var(--ink3);margin-bottom:1.75rem;line-height:1.65}
+
+.plan-tiers{display:grid;gap:.7rem;margin-bottom:1.5rem}
+.ptier{border:2px solid var(--border);border-radius:var(--r-lg);padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:all .2s;gap:.75rem}
+.ptier:hover{border-color:var(--g600);background:var(--g50)}
+.ptier.sel{border-color:var(--g800);background:var(--g100)}
+.ptier-left h4{font-size:.92rem;font-weight:700;color:var(--g800);margin-bottom:.15rem}
+.ptier-left p{font-size:.78rem;color:var(--ink3);line-height:1.4}
+.ptag{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--g800);white-space:nowrap;letter-spacing:-.03em}
+.ptag sub{font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:400;bottom:0}
+
+.calc-row{margin-bottom:1.1rem}
+.clabel{font-size:.75rem;font-weight:700;color:var(--ink3);display:block;margin-bottom:.4rem;letter-spacing:.01em}
+.cinput{width:100%;border:2px solid var(--border);border-radius:var(--r);padding:.8rem 1rem;font-family:'DM Sans',sans-serif;font-size:1rem;color:var(--ink);outline:none;transition:border-color .2s;background:var(--g50)}
+.cinput:focus{border-color:var(--g700);background:var(--white)}
+.term-row{display:flex;gap:.5rem}
+.tbtn{flex:1;padding:.6rem;border:2px solid var(--border);border-radius:var(--r);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;background:transparent;color:var(--ink3);transition:all .2s}
+.tbtn:hover{border-color:var(--g600);color:var(--g800)}
+.tbtn.sel{border-color:var(--g800);background:var(--g100);color:var(--g800)}
+
+.calc-result{background:var(--g800);border-radius:var(--r-lg);padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.crl{font-size:.8rem;color:rgba(255,255,255,.6);font-weight:500}
+.cra{font-family:'Fraunces',serif;font-size:2.1rem;font-weight:700;color:var(--amber);letter-spacing:-.03em}
+.cra sub{font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:400;color:rgba(255,255,255,.5);bottom:0}
+.crd{font-size:.75rem;color:rgba(255,255,255,.45);width:100%;margin-top:-.4rem}
+
+.mform-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:.65rem}
+.mform-row.full{grid-template-columns:1fr}
+.mfield label{font-size:.75rem;font-weight:700;color:var(--ink3);display:block;margin-bottom:.35rem}
+.mfield input{width:100%;border:2px solid var(--border);border-radius:var(--r);padding:.7rem .9rem;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--ink);outline:none;transition:border-color .2s;background:var(--g50)}
+.mfield input:focus{border-color:var(--g700);background:var(--white)}
+
+.msubmit{width:100%;border:none;border-radius:var(--r);padding:.95rem;font-family:'DM Sans',sans-serif;font-size:.98rem;font-weight:700;cursor:pointer;transition:background .2s,transform .1s;margin-top:.4rem}
+.msubmit:active{transform:scale(.99)}
+.msubmit.grn{background:var(--g800);color:var(--white)}
+.msubmit.grn:hover{background:var(--g700)}
+.msubmit.amb{background:var(--amber);color:var(--g900)}
+.msubmit.amb:hover{background:var(--amber-dark)}
+.mfine{font-size:.73rem;color:var(--ink3);text-align:center;margin-top:.65rem;line-height:1.5}
+
+.mconfirm{text-align:center;padding:1rem 0}
+.mconfirm-ico{width:72px;height:72px;border-radius:50%;background:var(--g100);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem;border:2px solid var(--border)}
+.mconfirm h3{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:700;color:var(--g800);margin-bottom:.5rem}
+.mconfirm p{font-size:.88rem;color:var(--ink3);line-height:1.65;max-width:320px;margin:0 auto 1.25rem}
+.mconfirm-detail{background:var(--g100);border:1px solid var(--border);border-radius:var(--r);padding:.9rem;font-size:.82rem;color:var(--g800);font-weight:600;margin-bottom:1.25rem}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .hero-car{display:none}
+  .smart-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .paths-grid,.tgrid,.ts-grid{grid-template-columns:1fr}
+  .hsteps.active{grid-template-columns:1fr}
+  .sticky{flex-direction:row;gap:.75rem;padding:.7rem 1rem;align-items:center}
+  .sticky-txt strong{font-size:.8rem}
+  .sticky-txt span{display:none}
+  .sticky-btn{padding:.55rem 1rem;font-size:.8rem}
+  .mform-row{grid-template-columns:1fr}
+  .foot-top{flex-direction:column}
+  .foot-cols{gap:2rem;flex-wrap:wrap}
+  .foot-bottom{flex-direction:column;gap:.35rem}
+  .hero-stats{gap:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Ko<span>verge</span></a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#paths">Plans</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#hero-form" class="nav-cta">Finance a Repair →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero-form">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Now covering Texas drivers</div>
+      <h1>Your car broke down.<br><em>Your finances don't have to.</em></h1>
+      <p class="hero-sub">Koverge gives every driver two honest ways out of a repair bill — monthly coverage that handles up to 80% of it, or same-day financing with no credit check.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Down to get financed<br>today</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$19</div>
+          <div class="stat-label">Monthly to stay<br>protected</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24hr</div>
+          <div class="stat-label">Shop payment<br>turnaround</div>
+        </div>
+      </div>
+      <!-- Car SVG -->
+      <div class="hero-car">
+        <svg viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Road surface -->
+          <rect x="0" y="175" width="540" height="45" rx="6" fill="rgba(255,255,255,0.05)"/>
+          <rect x="20" y="191" width="58" height="7" rx="3.5" fill="rgba(212,160,23,0.3)"/>
+          <rect x="118" y="191" width="58" height="7" rx="3.5" fill="rgba(212,160,23,0.3)"/>
+          <rect x="216" y="191" width="58" height="7" rx="3.5" fill="rgba(212,160,23,0.3)"/>
+          <rect x="314" y="191" width="58" height="7" rx="3.5" fill="rgba(212,160,23,0.3)"/>
+          <rect x="412" y="191" width="58" height="7" rx="3.5" fill="rgba(212,160,23,0.3)"/>
+          <!-- Car body lower -->
+          <rect x="65" y="120" width="330" height="57" rx="13" fill="rgba(255,255,255,0.11)"/>
+          <!-- Cabin/roof -->
+          <path d="M140 120 Q164 70 205 63 L315 63 Q356 70 380 120 Z" fill="rgba(255,255,255,0.17)"/>
+          <!-- Windshield -->
+          <path d="M218 120 Q222 79 238 72 L282 72 Q298 79 302 120 Z" fill="rgba(212,160,23,0.2)"/>
+          <!-- Left window -->
+          <path d="M152 120 Q155 83 172 76 L212 76 L208 120 Z" fill="rgba(212,160,23,0.12)"/>
+          <!-- Right window -->
+          <path d="M312 120 L316 76 L348 79 Q363 86 368 120 Z" fill="rgba(212,160,23,0.12)"/>
+          <!-- Door seam -->
+          <line x1="244" y1="120" x2="244" y2="175" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+          <!-- Door handles -->
+          <rect x="175" y="142" width="32" height="6" rx="3" fill="rgba(255,255,255,0.13)"/>
+          <rect x="295" y="142" width="32" height="6" rx="3" fill="rgba(255,255,255,0.13)"/>
+          <!-- Front wheel -->
+          <circle cx="145" cy="175" r="27" fill="#091f17" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+          <circle cx="145" cy="175" r="15" fill="rgba(255,255,255,0.05)" stroke="rgba(212,160,23,0.4)" stroke-width="2"/>
+          <line x1="145" y1="160" x2="145" y2="190" stroke="rgba(212,160,23,0.38)" stroke-width="1.5"/>
+          <line x1="130" y1="175" x2="160" y2="175" stroke="rgba(212,160,23,0.38)" stroke-width="1.5"/>
+          <circle cx="145" cy="175" r="4" fill="rgba(212,160,23,0.65)"/>
+          <!-- Rear wheel -->
+          <circle cx="360" cy="175" r="27" fill="#091f17" stroke="rgba(255,255,255,0.16)" stroke-width="3"/>
+          <circle cx="360" cy="175" r="15" fill="rgba(255,255,255,0.05)" stroke="rgba(212,160,23,0.4)" stroke-width="2"/>
+          <line x1="360" y1="160" x2="360" y2="190" stroke="rgba(212,160,23,0.38)" stroke-width="1.5"/>
+          <line x1="345" y1="175" x2="375" y2="175" stroke="rgba(212,160,23,0.38)" stroke-width="1.5"/>
+          <circle cx="360" cy="175" r="4" fill="rgba(212,160,23,0.65)"/>
+          <!-- Headlights -->
+          <rect x="65" y="129" width="24" height="15" rx="5" fill="rgba(212,160,23,0.72)"/>
+          <ellipse cx="58" cy="136" rx="20" ry="6" fill="rgba(212,160,23,0.1)"/>
+          <!-- Taillights -->
+          <rect x="371" y="130" width="22" height="13" rx="4" fill="rgba(220,55,55,0.6)"/>
+          <!-- Open hood -->
+          <path d="M65 132 Q68 97 96 90 L178 90 L178 120 L65 120 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.12)" stroke-width="1.2"/>
+          <!-- Engine block -->
+          <rect x="90" y="98" width="34" height="20" rx="5" fill="rgba(212,160,23,0.16)" stroke="rgba(212,160,23,0.35)" stroke-width="1.2"/>
+          <rect x="88" y="93" width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <rect x="101" y="93" width="9" height="9" rx="2.5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <rect x="130" y="99" width="24" height="14" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <!-- Wrench -->
+          <g transform="translate(108,46) rotate(-38)">
+            <rect x="-3.5" y="1" width="7" height="34" rx="3.5" fill="rgba(212,160,23,0.88)"/>
+            <ellipse cx="0" cy="-2" rx="9.5" ry="7.5" fill="none" stroke="rgba(212,160,23,0.88)" stroke-width="4.5"/>
+            <ellipse cx="0" cy="38" rx="9.5" ry="7.5" fill="none" stroke="rgba(212,160,23,0.88)" stroke-width="4.5"/>
+          </g>
+          <!-- Coverage badge -->
+          <g transform="translate(468,54)">
+            <path d="M0 0 L22 0 L22 24 Q22 36 11 42 Q0 36 0 24 Z" fill="rgba(45,106,79,0.55)" stroke="rgba(212,160,23,0.5)" stroke-width="1.5"/>
+            <text x="11" y="27" text-anchor="middle" font-size="15" fill="rgba(212,160,23,1)">✓</text>
+          </g>
+          <!-- Finance badge -->
+          <g transform="translate(14,62)">
+            <circle cx="14" cy="14" r="14" fill="rgba(212,160,23,0.14)" stroke="rgba(212,160,23,0.4)" stroke-width="1.5"/>
+            <text x="14" y="20" text-anchor="middle" font-size="14" fill="rgba(212,160,23,.92)" font-weight="700">$</text>
+          </g>
+          <!-- Sparkles -->
+          <circle cx="498" cy="38" r="3.5" fill="rgba(212,160,23,.38)"/>
+          <circle cx="512" cy="22" r="2" fill="rgba(255,255,255,.16)"/>
+          <circle cx="484" cy="18" r="1.5" fill="rgba(212,160,23,.28)"/>
+          <circle cx="16" cy="44" r="2" fill="rgba(255,255,255,.12)"/>
+          <circle cx="6" cy="28" r="1.5" fill="rgba(212,160,23,.22)"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- INTAKE CARD -->
+    <div class="intake-card">
+      <div class="intake-top">
+        <h3>Find your best option</h3>
+        <p>No account needed · Takes 30 seconds</p>
+      </div>
+      <div class="intake-progress">
+        <div class="pdot active" id="d1"></div>
+        <div class="pdot" id="d2"></div>
+        <div class="pdot" id="d3"></div>
+        <div class="pdot" id="d4"></div>
+      </div>
+
+      <div class="step active" id="s1">
+        <label class="ilabel">Your ZIP code</label>
+        <input class="iinput" id="zip" type="text" placeholder="e.g. 75201" maxlength="5" inputmode="numeric">
+        <button class="ibtn" onclick="goS2()">Continue →</button>
+      </div>
+      <div class="step" id="s2">
+        <div class="smart-msg show" id="city-msg">🏙️ Drivers in <strong id="city-name">Dallas</strong> pay an average of <strong>$380</strong> out-of-pocket on surprise repairs. We can help with that.</div>
+        <label class="ilabel">Which car needs help?</label>
+        <div class="choice-grid">
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">🚗</span>2019 Honda Civic</div>
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">🚙</span>2021 Toyota RAV4</div>
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">🚕</span>Different car</div>
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">🤷</span>Not sure yet</div>
+        </div>
+        <button class="ibtn" onclick="goS3()">Continue →</button>
+      </div>
+      <div class="step" id="s3">
+        <label class="ilabel">What's your situation today?</label>
+        <div class="choice-grid" style="grid-template-columns:1fr">
+          <div class="choice-btn full" onclick="pickSit(this,'repair')">🔧 My car needs a repair right now</div>
+          <div class="choice-btn full" onclick="pickSit(this,'coverage')">🛡️ I want coverage before something breaks</div>
+          <div class="choice-btn full" onclick="pickSit(this,'both')">👀 Just exploring my options</div>
+        </div>
+        <button class="ibtn" onclick="goS4()">Continue →</button>
+      </div>
+      <div class="step" id="s4">
+        <div class="smart-msg show" id="rec-msg">Based on what you told us, here's our suggestion:</div>
+        <div class="choice-grid">
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">🛡️</span><span class="path-title" style="font-size:.8rem;display:block;font-weight:700;color:#1B4332;margin-bottom:.15rem">Coverage</span>From $19/mo</div>
+          <div class="choice-btn" onclick="pick(this)"><span class="cico">⚡</span><span class="path-title" style="font-size:.8rem;display:block;font-weight:700;color:#1B4332;margin-bottom:.15rem">Finance</span>No credit check</div>
+        </div>
+        <button class="ibtn" onclick="finishIntake()">See my options →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF BAR -->
+<div class="press-bar">
+  <div class="press-inner">
+    <div class="proof-stat">
+      <div class="proof-num" id="counter-members">4,218</div>
+      <div class="proof-label"><strong>Texas drivers</strong>covered this year</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-num">$2.4M</div>
+      <div class="proof-label"><strong>in repairs</strong>paid to shops</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-num">4.9★</div>
+      <div class="proof-label"><strong>average rating</strong>from 847 members</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <span class="live-dot"></span>
+      <div class="proof-label"><strong style="color:rgba(255,255,255,.8)">Live</strong>3 approvals in the last hour</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-icon">🔧</div> <strong>No credit checks</strong>&nbsp;— ever</div>
+    <div class="trust-item"><div class="trust-icon">⚡</div> Approval in <strong>under 5 minutes</strong></div>
+    <div class="trust-item"><div class="trust-icon">🛡️</div> <strong>Flat 18.5% APR</strong>&nbsp;— no fine print</div>
+    <div class="trust-item"><div class="trust-icon">🚗</div> Works at <strong>any licensed shop</strong></div>
+  </div>
+</div>
+
+<!-- PATHS -->
+<section id="paths">
+  <div class="si">
+    <div class="slabel">Two ways in</div>
+    <h2 class="stitle">Pick what fits where you are today.</h2>
+    <p class="ssub">Whether you want to protect yourself before anything breaks, or your car already has — there's a Koverge option that makes the bill manageable.</p>
+    <div class="paths-grid">
+      <!-- PRIMARY: Finance (urgent use case) -->
+      <div class="pcard cov" style="order:1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem">
+          <div class="pbadge" style="margin-bottom:0">⚡ Repair Financing</div>
+          <span style="font-size:.7rem;font-weight:700;background:var(--amber);color:var(--g900);padding:.2rem .65rem;border-radius:var(--r-pill);letter-spacing:.03em">MOST URGENT</span>
+        </div>
+        <h3 style="color:var(--white)">Koverge Finance</h3>
+        <p class="ptag">Already have a repair bill? We pay the shop directly, and you pay us back in monthly installments — same flat rate, no matter your credit score.</p>
+        <ul class="pfeats">
+          <li><span class="ck" style="background:rgba(212,160,23,.22);color:var(--amber)">✓</span><span style="color:rgba(255,255,255,.8)">No credit score requirements, full stop</span></li>
+          <li><span class="ck" style="background:rgba(212,160,23,.22);color:var(--amber)">✓</span><span style="color:rgba(255,255,255,.8)">18.5% flat APR — same for everyone</span></li>
+          <li><span class="ck" style="background:rgba(212,160,23,.22);color:var(--amber)">✓</span><span style="color:rgba(255,255,255,.8)">Shop paid within 24 hours of approval</span></li>
+          <li><span class="ck" style="background:rgba(212,160,23,.22);color:var(--amber)">✓</span><span style="color:rgba(255,255,255,.8)">Choose 3, 6, or 12-month repayment</span></li>
+          <li><span class="ck" style="background:rgba(212,160,23,.22);color:var(--amber)">✓</span><span style="color:rgba(255,255,255,.8)">Approval decision in under 5 minutes</span></li>
+        </ul>
+        <div class="pprice" style="color:var(--amber)">$0<sub style="font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:400"> down</sub></div>
+        <div class="pprice-note" style="color:rgba(255,255,255,.4)">Finance your repair · pay on your schedule</div>
+        <button class="pbtn" style="background:var(--amber);color:var(--g900)" onclick="openModal('fm')">Finance my repair — apply in 4 min →</button>
+      </div>
+      <!-- SECONDARY: Coverage -->
+      <div class="pcard fin" style="order:2">
+        <div class="pbadge">🛡️ Monthly Coverage</div>
+        <h3>Koverge Coverage</h3>
+        <p class="ptag">Pay a small amount every month. When something breaks, we cover up to 80% of the bill — no negotiating with your mechanic, no paperwork maze.</p>
+        <ul class="pfeats">
+          <li><span class="ck">✓</span>Engine, transmission, electrical — all covered</li>
+          <li><span class="ck">✓</span>Works at any licensed repair shop in Texas</li>
+          <li><span class="ck">✓</span>No annual lock-in — cancel any month</li>
+          <li><span class="ck">✓</span>AI reviews quotes for you before you approve</li>
+          <li><span class="ck">✓</span>Roadside assistance on every plan</li>
+        </ul>
+        <div class="pprice">$19<sub>/mo</sub></div>
+        <div class="pprice-note">Basic plan · most common repairs covered</div>
+        <button class="pbtn" onclick="openModal('cm')">Get covered from $19/mo →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-bg" id="how">
+  <div class="si">
+    <div class="slabel">The process</div>
+    <h2 class="stitle" style="max-width:480px;color:var(--white)">Three steps. No phone calls. Car back on the road.</h2>
+    <p class="ssub">We built every step for the worst possible moment — when you're stressed, your car's at the shop, and you need an answer fast.</p>
+    <div class="htabs">
+      <button class="htab active" onclick="switchTab(this,'cs')">Coverage</button>
+      <button class="htab" onclick="switchTab(this,'fs')">Financing</button>
+    </div>
+    <div class="hsteps active" id="cs">
+      <div class="hstep"><div class="hstep-num">1</div><h4>Enter your ZIP and car</h4><p>We look up real repair costs in your area and build a plan around your actual risk — not some national average that ignores where you live.</p></div>
+      <div class="hstep"><div class="hstep-num">2</div><h4>Pick your plan</h4><p>Basic, Standard, or Complete — explained in plain language. No asterisks. No footnotes. What you see is what you're paying for.</p></div>
+      <div class="hstep"><div class="hstep-num">3</div><h4>Drive covered</h4><p>When something breaks, go to any licensed shop. We talk to them directly, review the quote for you, and pay them. You just approve.</p></div>
+    </div>
+    <div class="hsteps" id="fs">
+      <div class="hstep"><div class="hstep-num">1</div><h4>Get your shop's estimate</h4><p>Your mechanic shares the quote with us. We review it against market rates in your area — we'll flag it if something looks off.</p></div>
+      <div class="hstep"><div class="hstep-num">2</div><h4>Approve your repayment plan</h4><p>See the full breakdown before you sign anything: amount, monthly payment, total cost. Same 18.5% rate every time, no surprises.</p></div>
+      <div class="hstep"><div class="hstep-num">3</div><h4>Shop gets paid, you drive</h4><p>We wire the shop within 24 hours. Pick up your car. Pay us back monthly — no judgment, no calls from collections.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SMART FEATURES -->
+<section>
+  <div class="si">
+    <div class="smart-grid">
+      <div>
+        <div class="slabel">Why Koverge is different</div>
+        <h2 class="stitle">We already know what you need by the time you open the app.</h2>
+        <p class="ssub">Most financial products make you do the work. Koverge uses AI and local data to have your situation figured out from the moment you enter your ZIP.</p>
+        <ul class="feat-list">
+          <li class="feat-item"><div class="feat-ico">🗺️</div><div><h4>Local cost intelligence</h4><p>Your ZIP tells us what repairs actually cost near you — real shop data, not national averages.</p></div></li>
+          <li class="feat-item"><div class="feat-ico">🔧</div><div><h4>Vehicle-aware estimates</h4><p>Your car's make, model and mileage change everything. We factor it in automatically — no guessing.</p></div></li>
+          <li class="feat-item"><div class="feat-ico">🚨</div><div><h4>Inflated quote detection</h4><p>Our AI flags overpriced repair quotes before you sign off. We've saved members hundreds per claim.</p></div></li>
+          <li class="feat-item"><div class="feat-ico">⚙️</div><div><h4>Behavior-based pricing</h4><p>We price on repair history and car data — not your credit score, your age, or your neighborhood.</p></div></li>
+        </ul>
+      </div>
+      <div class="chat-demo">
+        <div class="chat-label">Koverge AI · Live example</div>
+        <div class="bubble user">My car just broke down. Shop is quoting $1,200 for a transmission repair. I'm in Dallas.</div>
+        <div class="bubble ai">Got it. A transmission repair on a 2019 Civic in Dallas normally runs $880–$1,050 at licensed shops.</div>
+        <div class="bubble warn">⚠️ That quote is 14–36% above local market rate. Want us to send you a counter-offer template?</div>
+        <div class="bubble user">Yes — and can I finance this?</div>
+        <div class="bubble ai">Yes. Here's your breakdown at 18.5% APR, no credit check needed. Want to apply now?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="si">
+    <div class="slabel">Member stories</div>
+    <h2 class="stitle">Real people. Real repairs. Real relief.</h2>
+    <p class="ssub">We're not posting stock photos with generic quotes. These are actual members, with actual repair bills, that Koverge helped solve.</p>
+    <div class="tgrid">
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"My alternator went out and I had $200 in my account. Koverge Finance paid the shop by next morning and I picked up my car and went to work. It felt like someone actually had my back."</p><div class="tauthor"><div class="tavatar">DM</div><div><div class="tname">DeShawn M.</div><div class="tdetail">Dallas, TX · Koverge Finance · $680 repair</div></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"Two months into the $29 plan my AC compressor failed — $900 job. Koverge covered $720. I literally cried. For $29 a month I bought myself peace of mind I didn't know I was missing."</p><div class="tauthor"><div class="tavatar">RL</div><div><div class="tname">Rosa L.</div><div class="tdetail">Houston, TX · Koverge Coverage · Standard Plan</div></div></div></div>
+      <div class="tcard"><div class="stars">★★★★★</div><p class="ttext">"The AI flagged that my shop's quote was way above market. I went back and negotiated and saved $340 on the spot. I had no idea that was even possible. That alone paid for years of coverage."</p><div class="tauthor"><div class="tavatar">AK</div><div><div class="tname">Amara K.</div><div class="tdetail">Austin, TX · Koverge Coverage · Complete Plan</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SIGNALS -->
+<div class="trust-signals">
+  <div class="ts-grid">
+    <div class="ts-card">
+      <span class="ts-icon">🔒</span>
+      <h4>Licensed &amp; Regulated</h4>
+      <p>Koverge Finance LLC · Texas Finance License #12-45901 · All plans compliant with Texas OCCC regulations</p>
+    </div>
+    <div class="ts-card">
+      <span class="ts-icon">🏦</span>
+      <h4>Funds Held Securely</h4>
+      <p>Customer payments processed via Stripe. Shop disbursements held in FDIC-insured accounts until released</p>
+    </div>
+    <div class="ts-card">
+      <span class="ts-icon">🤝</span>
+      <h4>500+ Partner Shops</h4>
+      <p>Works at over 500 licensed Texas repair shops — including independents, dealerships, and national chains</p>
+    </div>
+    <div class="ts-card">
+      <span class="ts-icon">📞</span>
+      <h4>Real Humans On Call</h4>
+      <p>7-day support via phone, chat, and email. Average first-response time: under 4 minutes</p>
+    </div>
+  </div>
+</div>
+
+<!-- CAR DIAGRAM SECTION -->
+<section class="car-section">
+  <div class="car-wrap">
+    <div style="text-align:center;margin-bottom:2.5rem">
+      <div class="slabel" style="justify-content:center;display:flex">What's covered</div>
+      <h2 class="stitle" style="margin:0 auto .75rem;text-align:center;max-width:560px">Tap a part to see what Koverge covers — and what it costs when it breaks.</h2>
+      <p class="ssub" style="margin:0 auto;text-align:center">Most mechanical and electrical failures are covered. Routine maintenance and tires are not — because those aren't the surprises that wreck your month.</p>
+    </div>
+    <div class="car-diagram-area">
+      <div class="car-svg-wrap" id="car-svg-wrap">
+        <!-- Detailed car side-view SVG -->
+        <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" aria-label="Car diagram showing covered parts">
+          <!-- Road / shadow -->
+          <ellipse cx="380" cy="296" rx="330" ry="14" fill="rgba(0,0,0,0.07)"/>
+          <!-- Body lower -->
+          <rect x="60" y="190" width="640" height="75" rx="8" fill="#2D6A4F"/>
+          <!-- Body upper / cabin -->
+          <path d="M180 190 Q210 120 265 100 L495 100 Q545 120 575 190 Z" fill="#245c44"/>
+          <!-- Windshield -->
+          <path d="M275 103 Q290 125 300 190 L260 190 Q255 150 268 108 Z" fill="rgba(144,210,180,0.35)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <!-- Rear window -->
+          <path d="M488 103 Q500 128 505 190 L540 190 Q538 150 492 108 Z" fill="rgba(144,210,180,0.35)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+          <!-- Side windows -->
+          <rect x="308" y="108" width="80" height="72" rx="6" fill="rgba(144,210,180,0.3)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <rect x="400" y="108" width="80" height="72" rx="6" fill="rgba(144,210,180,0.3)" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <!-- Door seam -->
+          <line x1="390" y1="190" x2="390" y2="258" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          <!-- Door handles -->
+          <rect x="330" y="220" width="22" height="5" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+          <rect x="420" y="220" width="22" height="5" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+          <!-- Hood -->
+          <path d="M60 190 L60 215 L185 215 L185 190 Z" fill="#1e5238"/>
+          <!-- Trunk -->
+          <path d="M575 190 L700 190 L700 215 L575 215 Z" fill="#1e5238"/>
+          <!-- Bumpers -->
+          <rect x="40" y="215" width="30" height="30" rx="6" fill="#163828"/>
+          <rect x="690" y="215" width="30" height="30" rx="6" fill="#163828"/>
+          <!-- Headlight -->
+          <rect x="47" y="200" width="22" height="12" rx="4" fill="#fcd34d" opacity=".8"/>
+          <ellipse cx="38" cy="206" rx="18" ry="7" fill="rgba(252,211,77,0.15)"/>
+          <!-- Taillight -->
+          <rect x="691" y="200" width="20" height="12" rx="4" fill="#ef4444" opacity=".7"/>
+          <!-- Engine hood line -->
+          <line x1="62" y1="210" x2="183" y2="210" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <!-- Undercarriage detail -->
+          <rect x="130" y="258" width="500" height="10" rx="3" fill="rgba(0,0,0,.2)"/>
+          <!-- Front wheel well -->
+          <ellipse cx="175" cy="268" rx="58" ry="58" fill="#122e20"/>
+          <ellipse cx="175" cy="268" rx="58" ry="58" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+          <!-- Front tire -->
+          <circle cx="175" cy="268" r="52" fill="#111" stroke="#222" stroke-width="2"/>
+          <circle cx="175" cy="268" r="34" fill="#1a1a1a"/>
+          <circle cx="175" cy="268" r="20" fill="#252525"/>
+          <!-- Front wheel spokes -->
+          <line x1="175" y1="248" x2="175" y2="288" stroke="#444" stroke-width="3.5"/>
+          <line x1="155" y1="268" x2="195" y2="268" stroke="#444" stroke-width="3.5"/>
+          <line x1="161" y1="254" x2="189" y2="282" stroke="#444" stroke-width="2.5"/>
+          <line x1="189" y1="254" x2="161" y2="282" stroke="#444" stroke-width="2.5"/>
+          <circle cx="175" cy="268" r="8" fill="#333" stroke="#555" stroke-width="1.5"/>
+          <!-- Rear wheel well -->
+          <ellipse cx="585" cy="268" rx="58" ry="58" fill="#122e20"/>
+          <!-- Rear tire -->
+          <circle cx="585" cy="268" r="52" fill="#111" stroke="#222" stroke-width="2"/>
+          <circle cx="585" cy="268" r="34" fill="#1a1a1a"/>
+          <circle cx="585" cy="268" r="20" fill="#252525"/>
+          <!-- Rear wheel spokes -->
+          <line x1="585" y1="248" x2="585" y2="288" stroke="#444" stroke-width="3.5"/>
+          <line x1="565" y1="268" x2="605" y2="268" stroke="#444" stroke-width="3.5"/>
+          <line x1="571" y1="254" x2="599" y2="282" stroke="#444" stroke-width="2.5"/>
+          <line x1="599" y1="254" x2="571" y2="282" stroke="#444" stroke-width="2.5"/>
+          <circle cx="585" cy="268" r="8" fill="#333" stroke="#555" stroke-width="1.5"/>
+          <!-- Brand stripe -->
+          <rect x="60" y="246" width="640" height="5" rx="2" fill="rgba(212,160,23,0.4)"/>
+          <!-- Engine bay schematic -->
+          <rect x="80" y="192" width="95" height="52" rx="4" fill="rgba(0,0,0,.18)"/>
+          <rect x="88" y="198" width="40" height="22" rx="3" fill="rgba(212,160,23,.18)" stroke="rgba(212,160,23,.35)" stroke-width="1"/>
+          <rect x="133" y="198" width="30" height="14" rx="2" fill="rgba(255,255,255,.07)"/>
+          <!-- Exhaust pipe -->
+          <ellipse cx="720" cy="240" rx="12" ry="5" fill="#0d2b1e" stroke="#1a3d2b" stroke-width="1.5"/>
+        </svg>
+        <!-- Hotspots (positioned as % of container) -->
+        <div class="hotspot active" id="hs-engine" style="left:12%;top:50%" onclick="selectPart('engine')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><rect x="2" y="4" width="10" height="7" rx="1.5"/><line x1="5" y1="4" x2="5" y2="2"/><line x1="9" y1="4" x2="9" y2="2"/><line x1="0" y1="7" x2="2" y2="7"/><line x1="12" y1="7" x2="14" y2="7"/></svg>
+          </div>
+          <div class="hotspot-label" style="left:32px;top:4px">Engine</div>
+        </div>
+        <div class="hotspot" id="hs-transmission" style="left:34%;top:72%" onclick="selectPart('transmission')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="4"/><line x1="7" y1="0" x2="7" y2="3"/><line x1="7" y1="11" x2="7" y2="14"/></svg>
+          </div>
+          <div class="hotspot-label" style="left:32px;top:4px">Transmission</div>
+        </div>
+        <div class="hotspot" id="hs-ac" style="left:52%;top:38%" onclick="selectPart('ac')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12M3 3l8 8M11 3l-8 8"/></svg>
+          </div>
+          <div class="hotspot-label" style="left:32px;top:4px">AC System</div>
+        </div>
+        <div class="hotspot" id="hs-brakes" style="left:20%;top:82%" onclick="selectPart('brakes')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><circle cx="7" cy="7" r="5"/><circle cx="7" cy="7" r="2.5"/></svg>
+          </div>
+          <div class="hotspot-label" style="left:32px;top:4px">Brakes</div>
+        </div>
+        <div class="hotspot" id="hs-electrical" style="left:62%;top:52%" onclick="selectPart('electrical')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><path d="M8 1L4 8h5l-3 5"/></svg>
+          </div>
+          <div class="hotspot-label" style="right:32px;top:4px">Electrical</div>
+        </div>
+        <div class="hotspot" id="hs-cooling" style="left:22%;top:33%" onclick="selectPart('cooling')">
+          <div class="hotspot-dot">
+            <svg viewBox="0 0 14 14"><path d="M7 2a5 5 0 1 0 0 10A5 5 0 0 0 7 2zM7 5v4M5 7h4"/></svg>
+          </div>
+          <div class="hotspot-label" style="left:32px;top:4px">Cooling</div>
+        </div>
+      </div>
+    </div>
+    <!-- Part info panel -->
+    <div class="part-panel" id="part-panel">
+      <h4 id="pp-name">Engine</h4>
+      <div class="part-avg">Average repair cost: <strong id="pp-cost">$1,200 – $4,500</strong></div>
+      <p id="pp-desc">Engine coverage is available on the Complete plan only — with a $1,200 cap per claim. Covered components include short blocks, cylinder heads, and timing systems. Because engines are the most expensive repair a car faces, Basic and Standard plans do not include engine coverage.</p>
+      <div class="part-chips" id="pp-chips">
+        <span class="part-chip covered">✓ Complete plan only</span>
+        <span class="part-chip covered">✓ Up to $1,200 covered</span>
+        <span class="part-chip covered">✗ Not on Basic or Standard</span>
+      </div>
+    </div>
+    <!-- Coverage chip grid -->
+    <div class="covered-grid">
+      <div class="cov-chip" style="border-color:var(--amber);color:var(--amber-dark)"><span class="cov-dot" style="background:var(--amber)"></span>Engine · Complete only</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Transmission</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Air Conditioning</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Brakes & ABS</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Electrical System</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Cooling System</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Steering & Suspension</div>
+      <div class="cov-chip"><span class="cov-dot"></span>Fuel System</div>
+      <div class="cov-chip not-covered"><span class="cov-dot"></span>Oil Changes ✗</div>
+      <div class="cov-chip not-covered"><span class="cov-dot"></span>Tires & Wheels ✗</div>
+      <div class="cov-chip not-covered"><span class="cov-dot"></span>Cosmetic Damage ✗</div>
+      <div class="cov-chip not-covered"><span class="cov-dot"></span>Accident Repair ✗</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="si">
+    <div class="slabel">Common questions</div>
+    <h2 class="stitle">Straight answers, no fluff.</h2>
+    <div class="faq-list">
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">Do I need good credit to use Koverge Finance?<div class="faqtog">+</div></div><div class="faqa">No. We don't run a credit check and we don't use your credit score to determine your rate. Everyone gets the same 18.5% flat APR. We look at the repair and the shop — not your financial history.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">What repairs does Coverage actually cover?<div class="faqtog">+</div></div><div class="faqa">Most mechanical and electrical failures: engine, transmission, cooling system, brakes, AC, suspension, and more. We don't cover cosmetic damage or routine maintenance (oil changes, tires), because those aren't what breaks unexpectedly and costs thousands.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">Can I use my own mechanic?<div class="faqtog">+</div></div><div class="faqa">Yes — any licensed repair shop in Texas. You pick the shop. We confirm the quote, pay them directly within 24 hours, and you pick up your car. We're expanding to more states in 2027.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">How fast can I get approved for financing?<div class="faqtog">+</div></div><div class="faqa">Under 5 minutes in most cases. You fill out a short form, we review the shop's quote, and once approved, we wire payment within 24 hours. No phone interviews, no waiting days for a decision.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">What if I want to cancel my coverage?<div class="faqtog">+</div></div><div class="faqa">Cancel any time from your dashboard — no calls, no retention teams, no questions. Your coverage stays active through the end of your current billing period, then stops. That's it.</div></div>
+      <div class="faqitem"><div class="faqq" onclick="toggleFaq(this)">Is there a deductible when I make a claim?<div class="faqtog">+</div></div><div class="faqa">On the Basic plan, there's a $50 deductible per claim. On Standard it's $25, and on Complete there's no deductible at all. The plan page shows this clearly before you choose.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-logo">Ko<span>verge</span></div>
+        <p>Coverage and financing for car repairs — built for real drivers, not ideal ones.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Product</h5>
+          <a href="#">Coverage Plans</a>
+          <a href="#">Repair Financing</a>
+          <a href="#">How It Works</a>
+          <a href="#">Partner Shops</a>
+        </div>
+        <div class="foot-col">
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="foot-col">
+          <h5>Legal</h5>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Licensing</a>
+          <a href="#">Accessibility</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 Koverge Finance LLC. All rights reserved.</p>
+      <p class="foot-license">Texas Finance License #12-45901 · Not available in all states · Coverage plans are service contracts, not insurance</p>
+    </div>
+  </div>
+</footer>
+
+<!-- COVERAGE MODAL -->
+<div class="moverlay" id="cm" onclick="closeBg(event,'cm')">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal('cm')">✕</button>
+    <div id="cm1">
+      <div class="mbadge amb">Monthly Coverage</div>
+      <h2>Choose your plan</h2>
+      <p class="msub">All plans include roadside assistance and AI quote review. Cancel any month — no penalties.</p>
+      <div class="plan-tiers">
+        <div class="ptier sel" onclick="pickPlan(this,'Basic','19')">
+          <div class="ptier-left"><h4>Basic</h4><p>Engine, transmission, cooling · up to 80% covered · $50 deductible</p></div>
+          <div class="ptag">$19<sub>/mo</sub></div>
+        </div>
+        <div class="ptier" onclick="pickPlan(this,'Standard','29')">
+          <div class="ptier-left"><h4>Standard</h4><p>Basic + electrical, brakes, AC, suspension · $25 deductible</p></div>
+          <div class="ptag">$29<sub>/mo</sub></div>
+        </div>
+        <div class="ptier" onclick="pickPlan(this,'Complete','49')">
+          <div class="ptier-left"><h4>Complete</h4><p>Full mechanical + electrical · 90% covered · no deductible</p></div>
+          <div class="ptag">$49<sub>/mo</sub></div>
+        </div>
+      </div>
+      <button class="msubmit amb" onclick="showCovForm()">Continue with <span id="plan-label">Basic — $19/mo</span> →</button>
+    </div>
+    <div id="cm2" style="display:none">
+      <div class="mbadge amb">Almost there</div>
+      <h2>Start your coverage</h2>
+      <p class="msub">We'll confirm your car details within 24 hours. No payment today — we'll send an invoice first.</p>
+      <div class="mform-row"><div class="mfield"><label>First name</label><input type="text" placeholder="Alex"></div><div class="mfield"><label>Last name</label><input type="text" placeholder="Rivera"></div></div>
+      <div class="mform-row full"><div class="mfield"><label>Email</label><input type="email" placeholder="alex@email.com"></div></div>
+      <div class="mform-row"><div class="mfield"><label>Phone</label><input type="tel" placeholder="(214) 555-0100"></div><div class="mfield"><label>ZIP code</label><input type="text" placeholder="75201" maxlength="5"></div></div>
+      <button class="msubmit grn" onclick="showCovConfirm()">Activate my coverage →</button>
+      <p class="mfine">🔒 No payment today. Your info is encrypted and never sold.</p>
+    </div>
+    <div id="cm3" style="display:none" class="mconfirm">
+      <div class="mconfirm-ico">🛡️</div>
+      <h3>You're in.</h3>
+      <p>Your <strong id="conf-plan">Basic</strong> coverage is being set up. We'll email you within 24 hours to confirm your car and start your coverage.</p>
+      <div class="mconfirm-detail">📧 Check your inbox — confirmation is on its way.</div>
+      <button class="msubmit grn" onclick="closeModal('cm')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- FINANCE MODAL -->
+<div class="moverlay" id="fm" onclick="closeBg(event,'fm')">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal('fm')">✕</button>
+    <div id="fm1">
+      <div class="mbadge grn">Repair Financing</div>
+      <h2>Calculate your payment</h2>
+      <p class="msub">18.5% flat APR. Same rate for everyone — no credit score, no catch.</p>
+      <div class="calc-row">
+        <label class="clabel">Repair amount ($)</label>
+        <input class="cinput" id="ramount" type="number" placeholder="e.g. 1200" oninput="calcUpdate()" min="50" max="15000">
+      </div>
+      <div class="calc-row">
+        <label class="clabel">Repayment term</label>
+        <div class="term-row">
+          <button class="tbtn sel" onclick="pickTerm(this,3)">3 months</button>
+          <button class="tbtn" onclick="pickTerm(this,6)">6 months</button>
+          <button class="tbtn" onclick="pickTerm(this,12)">12 months</button>
+        </div>
+      </div>
+      <div class="calc-result">
+        <div><div class="crl">Monthly payment</div><div class="cra" id="mpay">—<sub>/mo</sub></div></div>
+        <div style="text-align:right"><div class="crl">Total repaid</div><div class="cra" id="tpay" style="font-size:1.4rem">—</div></div>
+        <div class="crd" id="cdetail">Enter a repair amount to see your breakdown.</div>
+      </div>
+      <button class="msubmit amb" onclick="showFinForm()">Apply now — takes 4 minutes →</button>
+    </div>
+    <div id="fm2" style="display:none">
+      <div class="mbadge grn">Quick application</div>
+      <h2>Almost there</h2>
+      <p class="msub">No credit check. The shop gets paid within 24 hours of approval.</p>
+      <div class="mform-row"><div class="mfield"><label>First name</label><input type="text" placeholder="Alex"></div><div class="mfield"><label>Last name</label><input type="text" placeholder="Rivera"></div></div>
+      <div class="mform-row full"><div class="mfield"><label>Email</label><input type="email" placeholder="alex@email.com"></div></div>
+      <div class="mform-row"><div class="mfield"><label>Phone</label><input type="tel" placeholder="(214) 555-0100"></div><div class="mfield"><label>ZIP code</label><input type="text" placeholder="75201" maxlength="5"></div></div>
+      <div class="mform-row full"><div class="mfield"><label>Repair shop name</label><input type="text" placeholder="e.g. Manny's Auto Repair"></div></div>
+      <button class="msubmit grn" onclick="showFinConfirm()">Submit application →</button>
+      <p class="mfine">🔒 We review the shop's quote before any money moves. You're never charged without approval.</p>
+    </div>
+    <div id="fm3" style="display:none" class="mconfirm">
+      <div class="mconfirm-ico">⚡</div>
+      <h3>Pre-approved.</h3>
+      <p>We're reviewing your repair quote now. Your shop will be contacted and paid within <strong>24 hours</strong>. You'll receive a text and email with everything.</p>
+      <div class="mconfirm-detail">🔧 Your car will be ready before you know it.</div>
+      <button class="msubmit grn" onclick="closeModal('fm')">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- STICKY CTA -->
+<div class="sticky" id="sticky">
+  <div class="sticky-txt">
+    <strong>Ready to stop worrying about your next repair bill?</strong>
+    <span>Coverage from $19/mo or same-day financing available.</span>
+  </div>
+  <button class="sticky-btn" onclick="openModal('cm')">Get started free →</button>
+</div>
+
+<script>
+// Scroll
+window.addEventListener('scroll',()=>document.getElementById('sticky').classList.toggle('vis',scrollY>600));
+
+// Live member counter — ticks up every ~18s to feel alive
+(function(){
+  const el=document.getElementById('counter-members');
+  if(!el)return;
+  let count=4218;
+  function fmt(n){return n.toLocaleString('en-US')}
+  el.textContent=fmt(count);
+  // animate count-up on first scroll into view
+  let animated=false;
+  const obs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting&&!animated){
+      animated=true;
+      const start=count-47,end=count;
+      let cur=start;
+      const tick=setInterval(()=>{
+        cur+=1;el.textContent=fmt(cur);
+        if(cur>=end)clearInterval(tick);
+      },28);
+    }
+  },{threshold:.5});
+  obs.observe(el);
+  // slow live tick
+  setInterval(()=>{
+    if(Math.random()<.35){count++;el.textContent=fmt(count);}
+  },18000);
+})();
+
+// City lookup
+const cities={'75':'Dallas','76':'Fort Worth','77':'Houston','78':'San Antonio','73':'Oklahoma City','30':'Atlanta','10':'New York','90':'Los Angeles','60':'Chicago','33':'Miami','85':'Phoenix'};
+function getCity(z){return cities[z.slice(0,2)]||'your area'}
+
+// Steps
+function goS2(){
+  const z=document.getElementById('zip').value.trim();
+  if(z.length<5){document.getElementById('zip').focus();return}
+  document.getElementById('city-name').textContent=getCity(z);
+  showStep(2);
+}
+function goS3(){showStep(3)}
+let sit='coverage';
+function pickSit(el,type){
+  el.closest('.choice-grid').querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');sit=type;
+}
+function goS4(){
+  const m=document.getElementById('rec-msg');
+  if(sit==='repair') m.textContent="Since you need a repair now, Koverge Finance gets you moving fastest.";
+  else if(sit==='coverage') m.textContent="Smart move. Koverge Coverage is designed exactly for this.";
+  else m.textContent="Here are both options. Most drivers start with Coverage.";
+  showStep(4);
+}
+function finishIntake(){
+  document.getElementById('paths').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>openModal(sit==='repair'?'fm':'cm'),700);
+}
+function showStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  ['d1','d2','d3','d4'].forEach((id,i)=>{
+    const d=document.getElementById(id);
+    d.classList.remove('done','active');
+    if(i+1<n)d.classList.add('done');
+    else if(i+1===n)d.classList.add('active');
+  });
+}
+function pick(el){el.closest('.choice-grid').querySelectorAll('.choice-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel')}
+
+// How tabs
+function switchTab(btn,id){
+  document.querySelectorAll('.htab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.hsteps').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');document.getElementById(id).classList.add('active');
+}
+// FAQ
+function toggleFaq(el){el.parentElement.classList.toggle('open')}
+
+// Modals
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function closeBg(e,id){if(e.target===document.getElementById(id))closeModal(id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['cm','fm'].forEach(closeModal)});
+
+// Coverage modal
+let plan={name:'Basic',price:'19'};
+function pickPlan(el,name,price){
+  document.querySelectorAll('.ptier').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');plan={name,price};
+  document.getElementById('plan-label').textContent=`${name} — $${price}/mo`;
+}
+function showCovForm(){document.getElementById('cm1').style.display='none';document.getElementById('cm2').style.display='block'}
+function showCovConfirm(){
+  document.getElementById('cm2').style.display='none';
+  document.getElementById('conf-plan').textContent=plan.name;
+  document.getElementById('cm3').style.display='block';
+}
+
+// Finance calc
+let months=3;const APR=0.185;
+function pickTerm(el,m){
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');months=m;calcUpdate();
+}
+function calcUpdate(){
+  const amt=parseFloat(document.getElementById('ramount').value)||0;
+  if(amt<50){
+    document.getElementById('mpay').innerHTML='—<sub>/mo</sub>';
+    document.getElementById('tpay').textContent='—';
+    document.getElementById('cdetail').textContent='Enter a repair amount to see your breakdown.';return;
+  }
+  const r=APR/12,n=months;
+  const mo=amt*(r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  const tot=mo*n;
+  document.getElementById('mpay').innerHTML=`$${mo.toFixed(0)}<sub>/mo</sub>`;
+  document.getElementById('tpay').textContent=`$${tot.toFixed(0)}`;
+  document.getElementById('cdetail').textContent=`$${amt.toFixed(0)} repair + $${(tot-amt).toFixed(0)} interest · ${n} months at 18.5% APR`;
+}
+function showFinForm(){document.getElementById('fm1').style.display='none';document.getElementById('fm2').style.display='block'}
+function showFinConfirm(){document.getElementById('fm2').style.display='none';document.getElementById('fm3').style.display='block'}
+
+// Car diagram hotspots
+const parts={
+  engine:{name:'Engine',cost:'$1,200 – $4,500',desc:'Engine coverage is available on the Complete plan only — with a $1,200 cap per claim. Covered components include short blocks, cylinder heads, and timing systems. Because engines are the most expensive repair a car faces, Basic and Standard plans do not include engine coverage.',chips:['✓ Complete plan only','✓ Up to $1,200 covered','✗ Not on Basic or Standard']},
+  transmission:{name:'Transmission',cost:'$1,500 – $3,800',desc:'Automatic and manual transmissions both covered — including torque converters, clutch packs, and rebuilt units. We work directly with the shop on parts pricing so you aren\'t overcharged.',chips:['✓ All plans','✓ Automatic & manual','✓ Shop negotiated']},
+  ac:{name:'AC System',cost:'$450 – $1,200',desc:'Full AC system covered on Standard and Complete plans — compressor, condenser, evaporator, and refrigerant recharge. Texas summers make this one matter.',chips:['✓ Standard & Complete','✓ Compressor covered','✓ Full system']},
+  brakes:{name:'Brakes & ABS',cost:'$250 – $900',desc:'Brake system failures covered on all plans — calipers, master cylinder, wheel cylinders, and ABS module. Routine pad/rotor replacement is not covered (that\'s maintenance).',chips:['✓ All plans','✓ ABS included','✗ Routine pads not covered']},
+  electrical:{name:'Electrical System',cost:'$300 – $2,500',desc:'Alternators, starters, wiring harnesses, power windows, and electronic control modules — all covered. Electrical failures are notoriously hard to diagnose; we pay the diagnostic time too.',chips:['✓ All plans','✓ Diagnostic included','✓ Control modules']},
+  cooling:{name:'Cooling System',cost:'$400 – $1,800',desc:'Radiator, water pump, thermostat, and head gasket failures — all covered. We flag cooling failures fast because an ignored overheating engine turns a $600 repair into a $4,000 one.',chips:['✓ All plans','✓ Head gaskets','✓ Water pump']}
+};
+function selectPart(id){
+  document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('active'));
+  document.getElementById('hs-'+id).classList.add('active');
+  const p=parts[id];
+  document.getElementById('pp-name').textContent=p.name;
+  document.getElementById('pp-cost').textContent=p.cost;
+  document.getElementById('pp-desc').textContent=p.desc;
+  const chips=document.getElementById('pp-chips');
+  chips.innerHTML=p.chips.map(c=>`<span class="part-chip covered">${c}</span>`).join('');
+}
+
+// ── Koverge AI Quote Assistant ──────────────────────────────────────────────
+const KB = {
+  parts: {
+    engine:       { plans:['Complete'], cap:1200, range:[1200,4500] },
+    transmission: { plans:['Basic','Standard','Complete'], cap:null, range:[1500,3800] },
+    ac:           { plans:['Standard','Complete'], cap:null, range:[450,1200] },
+    brakes:       { plans:['Basic','Standard','Complete'], cap:null, range:[250,900] },
+    electrical:   { plans:['Basic','Standard','Complete'], cap:null, range:[300,2500] },
+    cooling:      { plans:['Basic','Standard','Complete'], cap:null, range:[400,1800] },
+    steering:     { plans:['Basic','Standard','Complete'], cap:null, range:[300,1400] },
+    suspension:   { plans:['Basic','Standard','Complete'], cap:null, range:[300,1400] },
+    fuel:         { plans:['Standard','Complete'], cap:null, range:[200,900] },
+    alternator:   { plans:['Basic','Standard','Complete'], cap:null, range:[300,800] },
+    starter:      { plans:['Basic','Standard','Complete'], cap:null, range:[200,600] },
+    radiator:     { plans:['Basic','Standard','Complete'], cap:null, range:[400,1200] },
+  },
+  notCovered: ['oil','tires','tire','wheels','cosmetic','accident','paint','dent','scratch','windshield','glass'],
+  planPrices: { Basic:19, Standard:29, Complete:49 },
+};
+
+function matchPart(text) {
+  const t = text.toLowerCase();
+  for (const [key, val] of Object.entries(KB.parts)) {
+    if (t.includes(key)) return { key, ...val };
+  }
+  if (t.includes('ac ') || t.includes('air con') || t.includes('compressor') || t.includes('a/c')) return { key:'ac', ...KB.parts.ac };
+  if (t.includes('brake') || t.includes('abs')) return { key:'brakes', ...KB.parts.brakes };
+  if (t.includes('trans') || t.includes('gear') || t.includes('shifting')) return { key:'transmission', ...KB.parts.transmission };
+  if (t.includes('heat') || t.includes('overheat') || t.includes('coolant')) return { key:'cooling', ...KB.parts.cooling };
+  if (t.includes('electric') || t.includes('battery') || t.includes('wiring') || t.includes('alternator')) return { key:'electrical', ...KB.parts.electrical };
+  if (t.includes('steer') || t.includes('power steering')) return { key:'steering', ...KB.parts.steering };
+  if (t.includes('fuel') || t.includes('pump') || t.includes('injector')) return { key:'fuel', ...KB.parts.fuel };
+  return null;
+}
+
+function isNotCovered(text) {
+  const t = text.toLowerCase();
+  return KB.notCovered.some(w => t.includes(w));
+}
+
+function extractAmount(text) {
+  const m = text.match(/\$?([\d,]+)/);
+  return m ? parseFloat(m[1].replace(',','')) : null;
+}
+
+function calcMonthly(amt, months) {
+  const r = 0.185/12, n = months;
+  return amt * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n)-1);
+}
+
+function botReply(userMsg) {
+  const t = userMsg.toLowerCase();
+
+  // Greetings
+  if (/^(hi|hey|hello|sup|yo|what'?s? up)/i.test(t.trim())) {
+    return `Hey! I'm Koverge's AI assistant 👋 I can help you figure out:\n\n• Whether your repair is covered\n• What it might cost\n• How to finance it\n\nWhat's going on with your car?`;
+  }
+
+  // Finance / payment question with an amount
+  if ((t.includes('financ') || t.includes('pay') || t.includes('loan') || t.includes('monthly')) && extractAmount(t)) {
+    const amt = extractAmount(t);
+    if (amt < 50) return `The minimum we finance is $50. What's the repair amount?`;
+    if (amt > 15000) return `We finance repairs up to $15,000. For amounts above that, give us a call and we'll work something out.`;
+    const m3 = calcMonthly(amt, 3).toFixed(0);
+    const m6 = calcMonthly(amt, 6).toFixed(0);
+    const m12 = calcMonthly(amt, 12).toFixed(0);
+    return `Here's your financing breakdown for a $${amt.toLocaleString()} repair at 18.5% APR:\n\n• 3 months → $${m3}/mo (total $${(m3*3).toLocaleString()})\n• 6 months → $${m6}/mo (total $${(m6*6).toLocaleString()})\n• 12 months → $${m12}/mo (total $${(m12*12).toLocaleString()})\n\nNo credit check, $0 down. Want to apply?`;
+  }
+
+  // "Is X covered?" type questions
+  if (t.includes('cover') || t.includes('includ') || t.includes('what') || t.includes('does') || t.includes('broken') || t.includes('broke') || t.includes('failed') || t.includes('going out') || t.includes('repair')) {
+    if (isNotCovered(t)) {
+      const item = KB.notCovered.find(w => t.includes(w)) || 'that';
+      return `${item.charAt(0).toUpperCase()+item.slice(1)} repairs aren't covered under any Koverge plan — we focus on mechanical and electrical failures, not maintenance or cosmetic damage.\n\nWe do cover things like transmission, brakes, AC, electrical, and cooling. Want to know about one of those?`;
+    }
+    const part = matchPart(t);
+    if (part) {
+      const lo = part.range[0].toLocaleString();
+      const hi = part.range[1].toLocaleString();
+      const planList = part.plans.join(', ');
+      const capNote = part.cap ? ` (up to $${part.cap.toLocaleString()} per claim)` : '';
+      return `**${part.key.charAt(0).toUpperCase()+part.key.slice(1)}** is covered on: ${planList}${capNote}\n\nAverage repair cost: $${lo}–$${hi}\n\n${part.plans.includes('Basic') ? "Even the $19/mo Basic plan has you covered here." : part.plans.includes('Standard') ? "You'd need at least the $29/mo Standard plan." : "This one requires the $49/mo Complete plan."}\n\nWant me to run a financing estimate if you don't have coverage yet?`;
+    }
+  }
+
+  // Plan recommendation
+  if (t.includes('plan') || t.includes('which') || t.includes('recommend') || t.includes('best') || t.includes('cheapest') || t.includes('should i')) {
+    return `Here's the quick breakdown:\n\n🟢 **Basic — $19/mo**\nTransmission, brakes, electrical, cooling. Best for most drivers.\n\n🟡 **Standard — $29/mo**\nEverything in Basic + AC and fuel system. Worth it in Texas summers.\n\n🔵 **Complete — $49/mo**\nEverything + engine coverage (up to $1,200). Best if your car has high mileage.\n\nWhat's your car and mileage? I can narrow it down.`;
+  }
+
+  // Cost / price question
+  if (t.includes('cost') || t.includes('price') || t.includes('expensive') || t.includes('how much')) {
+    const part = matchPart(t);
+    if (part) {
+      const lo = part.range[0].toLocaleString();
+      const hi = part.range[1].toLocaleString();
+      return `A ${part.key} repair typically runs **$${lo}–$${hi}** at Texas shops.\n\n${part.plans.includes('Basic') ? `With a Basic plan ($19/mo), we'd cover up to 80% of that.` : `You'd need at least a ${part.plans[0]} plan to get coverage on this.`}\n\nWant to see what financing looks like if you need to pay today?`;
+    }
+    return `Repair costs vary by part and shop. What specifically broke on your car? I can give you a local estimate and show you what coverage or financing would look like.`;
+  }
+
+  // Financing / credit question
+  if (t.includes('credit') || t.includes('score') || t.includes('financ') || t.includes('loan') || t.includes('apply')) {
+    return `No credit check — ever. Everyone gets the same flat 18.5% APR regardless of credit history.\n\nJust tell me the repair amount and I'll show you your monthly payment options. You can apply in about 4 minutes.`;
+  }
+
+  // How it works
+  if (t.includes('how') && (t.includes('work') || t.includes('process') || t.includes('step'))) {
+    return `Here's how Koverge works:\n\n1️⃣ Your shop gives you a quote\n2️⃣ You submit it to us (takes 2 min)\n3️⃣ We review it & flag anything overpriced\n4️⃣ We pay the shop directly within 24hrs\n5️⃣ You pick up your car and pay us back monthly\n\nNo haggling, no surprise bills. Want to apply now or get a coverage quote?`;
+  }
+
+  // Fallback
+  return `I can help with:\n\n• **Coverage questions** — "Is my AC covered?"\n• **Cost estimates** — "How much does a transmission repair cost?"\n• **Financing** — "Finance a $1,200 repair"\n• **Plan recommendations** — "Which plan should I get?"\n\nWhat's going on with your car?`;
+}
+
+// ── Chat UI ───────────────────────────────────────────────────────────────────
+const chatStyles = `
+#kv-chat-btn{position:fixed;bottom:24px;right:24px;z-index:300;width:56px;height:56px;border-radius:50%;background:var(--g800);border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;font-size:1.4rem}
+#kv-chat-btn:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(0,0,0,.35)}
+#kv-chat-btn .kv-notif{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:var(--amber);border-radius:50%;border:2px solid var(--white);font-size:.55rem;font-weight:700;color:var(--g900);display:flex;align-items:center;justify-content:center}
+#kv-chat-panel{position:fixed;bottom:90px;right:24px;z-index:299;width:360px;max-width:calc(100vw - 32px);background:var(--white);border-radius:20px;box-shadow:0 12px 48px rgba(0,0,0,.2),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden;transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;transition:all .25s;max-height:520px}
+#kv-chat-panel.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all}
+#kv-chat-head{background:var(--g800);padding:1rem 1.1rem;display:flex;align-items:center;gap:.7rem;flex-shrink:0}
+.kv-avatar{width:34px;height:34px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+#kv-chat-head h4{font-size:.88rem;font-weight:700;color:var(--white);margin:0;line-height:1.2}
+#kv-chat-head p{font-size:.72rem;color:rgba(255,255,255,.5);margin:0}
+#kv-chat-close{margin-left:auto;background:rgba(255,255,255,.1);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--white);font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+#kv-chat-close:hover{background:rgba(255,255,255,.2)}
+#kv-msgs{flex:1;overflow-y:auto;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;min-height:0}
+.kv-msg{max-width:88%;font-size:.84rem;line-height:1.55;padding:.65rem .85rem;border-radius:14px;white-space:pre-wrap}
+.kv-msg.bot{background:var(--g50);border:1px solid var(--border);color:var(--ink);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.kv-msg.user{background:var(--g800);color:var(--white);border-radius:14px 4px 14px 14px;align-self:flex-end}
+.kv-msg strong{font-weight:700}
+.kv-typing{display:flex;gap:4px;align-items:center;padding:.65rem .85rem;background:var(--g50);border:1px solid var(--border);border-radius:4px 14px 14px 14px;align-self:flex-start}
+.kv-typing span{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:kv-bounce .9s ease-in-out infinite}
+.kv-typing span:nth-child(2){animation-delay:.15s}
+.kv-typing span:nth-child(3){animation-delay:.3s}
+@keyframes kv-bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+.kv-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.4rem .9rem .6rem;flex-shrink:0}
+.kv-chip{font-size:.74rem;font-weight:600;padding:.3rem .7rem;border-radius:var(--r-pill);border:1.5px solid var(--border);background:var(--white);color:var(--g700);cursor:pointer;transition:all .15s;white-space:nowrap}
+.kv-chip:hover{border-color:var(--g700);background:var(--g100)}
+#kv-input-row{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border);flex-shrink:0}
+#kv-input{flex:1;border:1.5px solid var(--border);border-radius:var(--r-pill);padding:.55rem 1rem;font-family:'DM Sans',sans-serif;font-size:.85rem;color:var(--ink);outline:none;transition:border-color .2s;background:var(--g50)}
+#kv-input:focus{border-color:var(--g700);background:var(--white)}
+#kv-send{width:36px;height:36px;border-radius:50%;background:var(--g800);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+#kv-send:hover{background:var(--g700)}
+#kv-send svg{width:14px;height:14px;fill:none;stroke:white;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+`;
+
+const styleEl = document.createElement('style');
+styleEl.textContent = chatStyles;
+document.head.appendChild(styleEl);
+
+const chatHTML = `
+<button id="kv-chat-btn" onclick="toggleChat()" aria-label="Open chat assistant">
+  💬<div class="kv-notif">1</div>
+</button>
+<div id="kv-chat-panel">
+  <div id="kv-chat-head">
+    <div class="kv-avatar">🤖</div>
+    <div>
+      <h4>Koverge AI</h4>
+      <p>Ask me anything about coverage or financing</p>
+    </div>
+    <button id="kv-chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div id="kv-msgs"></div>
+  <div class="kv-chips" id="kv-chips">
+    <button class="kv-chip" onclick="quickAsk('Is my transmission covered?')">Transmission covered?</button>
+    <button class="kv-chip" onclick="quickAsk('Finance a $900 repair')">Finance $900</button>
+    <button class="kv-chip" onclick="quickAsk('Which plan should I get?')">Which plan?</button>
+    <button class="kv-chip" onclick="quickAsk('How does Koverge work?')">How it works</button>
+  </div>
+  <div id="kv-input-row">
+    <input id="kv-input" placeholder="Ask about coverage, costs, financing…" onkeydown="if(event.key==='Enter')sendMsg()">
+    <button id="kv-send" onclick="sendMsg()">
+      <svg viewBox="0 0 16 16"><line x1="14" y1="2" x2="2" y2="8"/><line x1="14" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="8" y2="14"/></svg>
+    </button>
+  </div>
+</div>
+`;
+document.body.insertAdjacentHTML('beforeend', chatHTML);
+
+let chatOpen = false;
+let chatInited = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('kv-chat-panel').classList.toggle('open', chatOpen);
+  const btn = document.getElementById('kv-chat-btn');
+  const notif = btn.querySelector('.kv-notif');
+  if (chatOpen) {
+    if (notif) notif.remove();
+    if (!chatInited) { chatInited = true; addBotMsg("Hey! I'm Koverge's AI assistant 👋\n\nI can tell you what's covered, estimate repair costs, and calculate your financing payment. What's going on with your car?"); }
+    setTimeout(() => document.getElementById('kv-input').focus(), 300);
+  }
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('kv-msgs');
+  // Remove typing indicator if present
+  const typing = msgs.querySelector('.kv-typing');
+  if (typing) typing.remove();
+  const el = document.createElement('div');
+  el.className = 'kv-msg bot';
+  el.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('kv-msgs');
+  const el = document.createElement('div');
+  el.className = 'kv-msg user';
+  el.textContent = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('kv-msgs');
+  const el = document.createElement('div');
+  el.className = 'kv-typing';
+  el.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function sendMsg() {
+  const inp = document.getElementById('kv-input');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = '';
+  addUserMsg(text);
+  showTyping();
+  setTimeout(() => { addBotMsg(botReply(text)); }, 700 + Math.random() * 400);
+}
+
+function quickAsk(text) {
+  if (!chatOpen) toggleChat();
+  setTimeout(() => {
+    addUserMsg(text);
+    showTyping();
+    setTimeout(() => addBotMsg(botReply(text)), 700);
+  }, chatInited ? 0 : 400);
+}
+</script>
+</body>
+</html>
