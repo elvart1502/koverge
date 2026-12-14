@@ -8,13 +8,11 @@ Koverge is a concept for a car repair coverage and financing company aimed at dr
 
 ## Why I built this
 
-I saw how hard surprise car repairs hit the people around me. In Texas, your car is basically your legs. It's how you get to work, drop kids at school and buy groceries. When it breaks, life stops.
+A friend of mine was putting herself through college: paying her own tuition, working full time, studying full time. When her car started having problems, she couldn't afford to fix it. She went weeks without it, and both her classes and her job suffered.
 
-A lot of people live paycheck to paycheck, so a surprise repair bill isn't an inconvenience. It can mean missing work, falling behind on rent, or picking which bill to skip. Most of them can't afford the repair when it happens, and the options on offer don't fit their situation.
+In Texas, your car is basically your legs. For people living paycheck to paycheck, one repair bill they can't cover doesn't stay a car problem. It spreads to work, school and rent.
 
-I watched it happen to a friend of mine. She was a college student paying her own tuition, working a full-time job and going to school full time. When her car started having problems, she couldn't afford to fix it. She went weeks without a car, and it hurt both her classes and her job. Nothing in her life was careless or unplanned. One repair bill she couldn't cover knocked over everything else she was holding up.
-
-That's where Koverge comes in. I wanted to design the product I wished those drivers had: one that is honest about what it covers, explains itself in plain language, and doesn't make a bad week worse.
+Koverge is the product I wish she'd had. A repair paid by the shop within a day, spread over a few months, with no credit check and the full cost shown before she agrees to anything.
 
 ## The problem
 
